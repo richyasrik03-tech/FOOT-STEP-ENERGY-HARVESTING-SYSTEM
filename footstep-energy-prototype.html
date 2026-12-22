@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Footstep Energy Harvesting Prototype | Tech Sparks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#14283d;font-family:Arial,Helvetica,sans-serif}
+header{background:#123653;color:#fff;padding:24px 5%;text-align:center}
+header .tag{font-size:12px;letter-spacing:2px;color:#9fe4ff;font-weight:bold}
+h1{font-size:clamp(24px,4vw,38px);margin:10px 0}
+header p{margin:0;color:#d6e7f2}
+main{max-width:1050px;margin:24px auto;padding:0 16px}
+.panel{background:#fff;border:1px solid #d9e3ec;border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 8px 22px #16344d0b}
+h2{font-size:19px;margin:0 0 14px;color:#174665}
+.model{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center}
+svg{width:100%;height:auto;display:block}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.part{background:#f2f7fb;border-radius:10px;padding:12px;font-size:14px}
+.part b{display:block;margin-bottom:4px;color:#174665}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow span{background:#e7f3fb;padding:10px 13px;border-radius:9px;font-size:13px;font-weight:bold}
+.flow i{font-style:normal;color:#64839a;font-weight:bold}
+.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{background:#f3f8fc;border-radius:12px;padding:15px}
+.metric small{color:#62788b;font-weight:bold;text-transform:uppercase;letter-spacing:.6px}
+.metric strong{display:block;font-size:28px;margin-top:8px}
+button{border:0;border-radius:9px;padding:12px 18px;background:#087dbb;color:white;font-weight:bold;cursor:pointer;margin:10px 8px 0 0}
+button.secondary{background:#e4edf4;color:#23445d}
+.meter{height:13px;background:#e4ebf1;border-radius:20px;overflow:hidden;margin-top:14px}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#27a9d6,#20b486);transition:width .25s}
+.note{font-size:13px;line-height:1.55;color:#607386}
+footer{text-align:center;color:#718497;padding:10px 16px 28px;font-size:13px}
+@media(max-width:720px){.model{grid-template-columns:1fr}.dashboard{grid-template-columns:1fr}.parts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">TEAM TECH SPARKS · HACKATHON PROTOTYPE</div>
+  <h1>FOOTSTEP ENERGY HARVESTING</h1>
+  <p>Using Piezoelectric Discs</p>
+</header>
+<main>
+  <section class="panel">
+    <h2>Complete Prototype Model</h2>
+    <div class="model">
+      <svg viewBox="0 0 620 390" role="img" aria-label="Footstep platform with piezoelectric discs connected to an Arduino, LCD and LED">
+        <defs>
+          <linearGradient id="top" x1="0" x2="1"><stop stop-color="#dceaf4"/><stop offset="1" stop-color="#a9c6d9"/></linearGradient>
+          <linearGradient id="side" x1="0" x2="0.9"><stop stop-color="#597f99"/><stop offset="1" stop-color="#315b78"/></linearGradient>
+        </defs>
+        <!-- platform -->
+        <polygon points="55,105 380,48 560,126 230,190" fill="url(#top)" stroke="#315b78" stroke-width="3"/>
+        <polygon points="55,105 230,190 230,230 55,145" fill="#7d9fb5" stroke="#315b78" stroke-width="3"/>
+        <polygon points="230,190 560,126 560,166 230,230" fill="url(#side)" stroke="#315b78" stroke-width="3"/>
+        <text x="300" y="110" font-size="18" fill="#174665" font-weight="bold" text-anchor="middle">FOOTSTEP PLATFORM</text>
+        <!-- shoe/foot icon -->
+        <path d="M260 55 Q245 30 263 22 Q280 18 292 44 L318 65 Q337 78 324 91 Q305 104 276 87 Q254 78 260 55Z" fill="#fff" stroke="#174665" stroke-width="3" transform="rotate(12 290 60)"/>
+        <!-- piezo discs beneath -->
+        <g fill="#d8b75d" stroke="#80621f" stroke-width="2">
+          <ellipse cx="105" cy="178" rx="18" ry="8"/><ellipse cx="165" cy="205" rx="18" ry="8"/>
+          <ellipse cx="240" cy="220" rx="18" ry="8"/><ellipse cx="315" cy="205" rx="18" ry="8"/>
+          <ellipse cx="390" cy="190" rx="18" ry="8"/><ellipse cx="465" cy="175" rx="18" ry="8"/>
+        </g>
+        <g stroke="#d49b25" stroke-width="2" fill="none">
+          <path d="M105 186 V250 M165 213 V250 M240 228 V250 M315 213 V250 M390 198 V250 M465 183 V250"/>
+          <path d="M105 250 H465"/>
+        </g>
+        <text x="285" y="270" text-anchor="middle" font-size="15" font-weight="bold" fill="#805f19">PIEZOELECTRIC DISC ARRAY</text>
+        <!-- controller board -->
+        <rect x="65" y="300" width="155" height="60" rx="8" fill="#1f826c" stroke="#145747" stroke-width="3"/>
+        <rect x="95" y="312" width="55" height="34" rx="3" fill="#233849"/>
+        <text x="145" y="353" text-anchor="middle" font-size="13" fill="white" font-weight="bold">ARDUINO NANO</text>
+        <!-- LCD -->
+        <rect x="275" y="296" width="135" height="62" rx="7" fill="#283b4c" stroke="#152a3a" stroke-width="3"/>
+        <rect x="288" y="307" width="109" height="38" rx="3" fill="#8fe3dc"/>
+        <text x="342" y="331" text-anchor="middle" font-size="14" fill="#064d50" font-weight="bold">V: 2.40 V</text>
+        <text x="342" y="375" text-anchor="middle" font-size="13" fill="#174665" font-weight="bold">LCD DISPLAY</text>
+        <!-- LED -->
+        <circle cx="490" cy="324" r="14" fill="#ff4d4d" stroke="#9b2525" stroke-width="3"/>
+        <path d="M480 305 L470 292 M500 305 L510 292 M490 300 V285" stroke="#ff9a9a" stroke-width="3"/>
+        <text x="490" y="360" text-anchor="middle" font-size="13" fill="#174665" font-weight="bold">LED</text>
+        <!-- wires -->
+        <path d="M240 250 Q240 280 180 300 M410 325 H476" stroke="#e49a32" stroke-width="3" fill="none"/>
+        <path d="M220 330 H275" stroke="#e34e4e" stroke-width="3" fill="none"/>
+      </svg>
+      <div class="parts">
+        <div class="part"><b>1. Footstep platform</b>Supports the applied load.</div>
+        <div class="part"><b>2. Piezo discs</b>Generate electrical pulses from pressure.</div>
+        <div class="part"><b>3. Conditioning stage</b>Rectifier, resistor, capacitor and protection.</div>
+        <div class="part"><b>4. Arduino Nano</b>Reads the conditioned voltage at A0.</div>
+        <div class="part"><b>5. LCD display</b>Shows the measured voltage.</div>
+        <div class="part"><b>6. LED indicator</b>Visual indication for the demonstration.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Working Process</h2>
+    <div class="flow">
+      <span>Footstep pressure</span><i>→</i><span>Piezo discs</span><i>→</i>
+      <span>Rectifier + capacitor</span><i>→</i><span>Arduino Nano</span><i>→</i><span>LCD / LED</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Interactive Demonstration</h2>
+    <div class="dashboard">
+      <div class="metric"><small>Demo voltage</small><strong><span id="voltage">0.00</span> V</strong></div>
+      <div class="metric"><small>Footsteps</small><strong id="count">0</strong></div>
+      <div class="metric"><small>Status</small><strong id="status" style="font-size:21px">Waiting</strong></div>
+    </div>
+    <div class="meter"><div id="bar"></div></div>
+    <button id="step">Simulate Footstep</button>
+    <button class="secondary" id="reset">Reset</button>
+    <p class="note">This interactive panel uses illustrative simulated values only. It is not connected to the physical Arduino or a live sensor.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Important Hardware Note</h2>
+    <p class="note">Piezoelectric discs can produce brief voltage spikes. Never connect them directly to Arduino A0. Use a correctly designed rectifier, voltage divider and input-protection circuit, and verify the A0 voltage with a multimeter before connecting the Arduino. Protect the fragile discs beneath a load-spreading platform. Actual voltage and harvested energy must be measured during testing.</p>
+  </section>
+</main>
+<footer>Project: Footstep Energy Harvesting Using Piezoelectric Discs · Team Tech Sparks</footer>
+<script>
+let n=0;
+const voltage=document.getElementById('voltage'), count=document.getElementById('count');
+const status=document.getElementById('status'), bar=document.getElementById('bar');
+document.getElementById('step').onclick=()=>{
+  n++;
+  const v=(0.4+Math.random()*2.9);
+  voltage.textContent=v.toFixed(2);
+  count.textContent=n;
+  status.textContent='Step detected';
+  bar.style.width=Math.min(100,v/3.5*100)+'%';
+};
+document.getElementById('reset').onclick=()=>{
+  n=0; voltage.textContent='0.00'; count.textContent='0';
+  status.textContent='Waiting'; bar.style.width='0%';
+};
+</script>
+</body>
+</html>
